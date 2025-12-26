@@ -2,11 +2,9 @@ import { useState } from "react";
 import { FaHeart } from "react-icons/fa";
 import { toast, Bounce } from "react-toastify";
 
-let Like = ({ id }) => {
-  let [likecolor, setlikecolor] = useState("white");
+let Like = ({ id, bool }) => {
   let like = (id) => {
-    if (likecolor == "white") {
-      setlikecolor("red");
+    if (bool == false) {
       fetch("http://localhost:4000/like/" + id, {
         method: "GET",
         headers: {
@@ -35,8 +33,7 @@ let Like = ({ id }) => {
       return;
     }
 
-    if (likecolor == "red") {
-      setlikecolor("white");
+    if (bool == true) {
       fetch("http://localhost:4000/unlike/" + id, {
         method: "GET",
         headers: {
@@ -76,7 +73,7 @@ let Like = ({ id }) => {
           onClick={(e) => {
             like(id);
           }}
-          style={{ color: likecolor }}
+          style={bool ? { color: "red" } : { color: "white" }}
           className="text-[18px] cursor-pointer"
         />
       </button>

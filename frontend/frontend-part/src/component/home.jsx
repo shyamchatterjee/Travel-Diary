@@ -69,7 +69,7 @@ let Home = () => {
 
           navigate("/login");
         }
-        setname(value.user?.useremail);
+        setname(value.user?.email);
       });
   }, []);
 

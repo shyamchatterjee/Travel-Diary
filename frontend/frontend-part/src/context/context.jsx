@@ -46,7 +46,7 @@ export let ContextFuntion = ({ children }) => {
     setnone("block");
     setposition("fixed");
     setstoryheadline("Update story");
-    setid(element?.id);
+    setid(element?._id);
     settitle(element?.title);
 
     setdate(element?.date);
@@ -150,6 +150,7 @@ export let ContextFuntion = ({ children }) => {
         return value.json();
       })
       .then((value) => {
+        // console.log(value);
         if (!value.ok) {
           seteror(value.massage);
         }

@@ -38,7 +38,7 @@ let Item = ({ element }) => {
           alt=""
           className="w-full h-56 object-cover rounded-lg"
         />
-        <Like id={element.id} />
+        <Like id={element._id} bool={element.isFavourite} />
 
         <div className="p-4">
           <div className="flex items-center gap-3">
@@ -58,7 +58,7 @@ let Item = ({ element }) => {
             <a href="/">
               <p
                 onClick={(e) => {
-                  removeDeta(element.id);
+                  removeDeta(element._id);
                 }}
                 className="btn-small-delete  cursor-pointer"
               >
