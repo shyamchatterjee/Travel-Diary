@@ -63,6 +63,7 @@ let Like = ({ id, bool }) => {
   };
   return (
     <>
+      {" "}
       <button
         onClick={(e) => {
           e.preventDefault();

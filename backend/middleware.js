@@ -1,5 +1,4 @@
 const User = require("./model/usersecma");
-const { secretKey } = require("./store");
 
 // let cookieparser = require("cookie-parser");
 let jwt = require("jsonwebtoken");
@@ -11,17 +10,40 @@ let resgistermiddleware = async (req, res, next) => {
   }
   return res.json({ sucsess: false, massage: "Your are allredy register" });
 };
-let verifyTokenMiddleware = async (req, res, next) => {
-  if (!req.cookies.token) {
-    return res.json({ ok: false, massage: "you are not login , please login" });
-  }
 
-  let user = jwt.verify(req.cookies.token, secretKey);
-  let checkuser = await User.findById(user.id);
-  if (!checkuser) {
-    return res.json({ ok: false, massage: "you are not login , please login" });
+const verifyTokenMiddleware = async (req, res, next) => {
+  try {
+    // 1️⃣ Check token exists
+    const token = req.cookies.token;
+    if (!token) {
+      return res.status(401).json({
+        ok: false,
+        massage: "you are not login , please login",
+      });
+    }
+
+    // 2️⃣ Verify token
+    const decoded = jwt.verify(token, process.env.SECRET_KEY);
+
+    // 3️⃣ Check user exists in DB
+    const checkuser = await User.findById(decoded.id);
+    if (!checkuser) {
+      return res.status(401).json({
+        ok: false,
+        massage: "user not match",
+      });
+    }
+
+    // 4️⃣ Attach user to request
+    req.user = checkuser;
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      ok: false,
+      massage: "you are not login , please login",
+      error: error.message,
+    });
   }
-  req.user = user;
-  return next();
 };
+
 module.exports = { resgistermiddleware, verifyTokenMiddleware };

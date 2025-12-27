@@ -1,3 +1,4 @@
+require("dotenv").config();
 let express = require("express");
 let router = express.Router();
 
@@ -6,7 +7,7 @@ let bcrypt = require("bcrypt");
 let jwt = require("jsonwebtoken");
 
 const { resgistermiddleware, verifyTokenMiddleware } = require("./middleware");
-const { secretKey, date } = require("./store");
+
 const User = require("./model/usersecma");
 const story = require("./model/storyscema");
 
@@ -44,14 +45,11 @@ router.post("/login", async (req, res) => {
     if (!checkpassword) {
       return res.json({ ok: false, massage: "Your password is not match" });
     }
-    let token = jwt.sign({ id: findelement._id }, secretKey);
+    let token = jwt.sign({ id: findelement._id }, process.env.SECRET_KEY);
 
     return res
       .cookie("token", token, {
         httpOnly: true,
-        sameSite: "lax",
-        secure: true,
-        maxAge: date,
       })
       .json({ ok: true, massage: "Your login sucsessfully" });
   } catch (err) {

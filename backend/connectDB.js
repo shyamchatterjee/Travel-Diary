@@ -2,9 +2,7 @@ let mongoos = require("mongoose");
 
 let ConnectDB = () => {
   mongoos
-    .connect(
-      "mongodb+srv://chatterjeeshyamdyuti_db_user:shyamdyuti@cluster0.cps5igw.mongodb.net/travel-story"
-    )
+    .connect(process.env.MONGODB_URL)
     .then(() => {
       console.log("mongodb connected");
     })

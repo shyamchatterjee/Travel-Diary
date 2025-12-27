@@ -23,7 +23,7 @@ let Password = () => {
         className=" border-0 outline-0"
         placeholder="Password"
         onChange={(e) => {
-          setPassword(e.target.value), console.log(e.target.value);
+          setPassword(e.target.value);
         }}
       />
       {show ? (
