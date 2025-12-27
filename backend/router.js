@@ -14,7 +14,7 @@ const story = require("./model/storyscema");
 router.post("/register", resgistermiddleware, async (req, res) => {
   try {
     if (!req.body.email || !req.body.password) {
-      return res.json({ ok: false, massage: "please fill the form" });
+      return res.json({ ok: false, massage: "please fill the from" });
     }
     let password = await bcrypt.hash(req.body.password, 10);
     let user = await User.create({
